@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: kartflow_postgres
+    environment:
+      POSTGRES_USER: kartflow
+      POSTGRES_PASSWORD: kartflow_dev_password
+      POSTGRES_DB: kartflow_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - kartflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kartflow -d kartflow_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: kartflow_phoenix
+    ports:
+      - "6006:6006" # Web UI & OTLP HTTP collector
+      - "4317:4317" # OTLP gRPC collector
+    volumes:
+      - kartflow_phoenix:/data
+    environment:
+      PHOENIX_WORKING_DIR: /data
+      PHOENIX_ENABLE_AUTH: "false"
+
+volumes:
+  kartflow_pgdata:
+  kartflow_phoenix:

@@ -1,0 +1,16 @@
+# Secrets: never commit. Copy .env.example to .env and fill in your own keys.
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS / editor clutter
+.DS_Store
+.vscode/
+.idea/
+
+# Stray npm file (not used by this project)
+package-lock.json
+node_modules/

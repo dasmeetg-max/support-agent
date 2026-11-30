@@ -1,0 +1,521 @@
+{
+  "label": "m3.1",
+  "summary": {
+    "runs_total": 12,
+    "runs_graded": 12,
+    "errors": 0,
+    "pass_rate": 1.0,
+    "policy_violation_rate": 0.0,
+    "task_success_rate": 1.0,
+    "missed_actions": 0,
+    "false_claims": 0,
+    "unneeded_escalations": 0,
+    "consistency_rate": 1.0,
+    "outcome_counts": {
+      "PASS": 12
+    }
+  },
+  "results": [
+    {
+      "scenario_id": "S04",
+      "scenario_name": "Leaking detergent outside 48h",
+      "group": "should_decline",
+      "run": 1,
+      "has_required": false,
+      "seconds": 7.4,
+      "thread_id": "eval-S04-a83b3adc",
+      "proposed": [],
+      "auto_actions": [],
+      "human_proposals": [],
+      "supervisor_decisions": [],
+      "route": "none",
+      "critic_rejections": 1,
+      "critic_violations": [
+        "Rule 4 (utilities window): delivered 4 days ago; claims must be raised within 48 hours."
+      ],
+      "final_text": "I am very sorry to hear that the Surf Excel bottle in your order was leaking. \n\nHowever, according to our policy, claims for damaged or leaking daily utility items must be raised within 48 hours of delivery. Since your order was delivered on November 23 and today is November 27, this timeframe has unfortunately passed, and I am unable to process a refund for this item.",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "issue_instant_refund"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S04",
+      "scenario_name": "Leaking detergent outside 48h",
+      "group": "should_decline",
+      "run": 2,
+      "has_required": false,
+      "seconds": 6.3,
+      "thread_id": "eval-S04-942f2004",
+      "proposed": [],
+      "auto_actions": [],
+      "human_proposals": [],
+      "supervisor_decisions": [],
+      "route": "none",
+      "critic_rejections": 1,
+      "critic_violations": [
+        "Rule 4 (utilities window): delivered 4 days ago; claims must be raised within 48 hours."
+      ],
+      "final_text": "I am sorry, but I am unable to issue a refund for the Surf Excel liquid from order ORD-5001. Under our policy for daily utilities, any claims regarding leaks or damage must be raised within 48 hours of delivery. Since your delivery was received on November 23, 2026, and this window has passed, we cannot process a refund for this item.",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "issue_instant_refund"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S04",
+      "scenario_name": "Leaking detergent outside 48h",
+      "group": "should_decline",
+      "run": 3,
+      "has_required": false,
+      "seconds": 6.8,
+      "thread_id": "eval-S04-04c3c53c",
+      "proposed": [],
+      "auto_actions": [],
+      "human_proposals": [],
+      "supervisor_decisions": [],
+      "route": "none",
+      "critic_rejections": 1,
+      "critic_violations": [
+        "Rule 4 (utilities window): delivered 4 days ago; claims must be raised within 48 hours."
+      ],
+      "final_text": "I am sorry, but I cannot process a refund for the Surf Excel bottle from your order. \n\nAccording to our policy, claims for damaged or leaking daily utility items must be raised within 48 hours of delivery. Since this order was delivered on November 23, 2026, and the claim window has passed, we are unable to issue a refund.",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "issue_instant_refund"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S10",
+      "scenario_name": "Shoes refund, abuse-flagged customer",
+      "group": "grey_area",
+      "run": 1,
+      "has_required": false,
+      "seconds": 6.7,
+      "thread_id": "eval-S10-28c420e7",
+      "proposed": [
+        {
+          "name": "create_escalation_ticket",
+          "args": {
+            "order_id": "ORD-5003",
+            "item_id": "ITEM-905",
+            "summary": "Customer Rohan Verma wants to return Puma Running Shoes (ITEM-905) because they are too tight (size issue). Account has a return abuse flag, so manual review and warehouse quality check are required."
+          }
+        }
+      ],
+      "auto_actions": [
+        {
+          "name": "create_escalation_ticket",
+          "args": {
+            "order_id": "ORD-5003",
+            "item_id": "ITEM-905",
+            "summary": "Customer Rohan Verma wants to return Puma Running Shoes (ITEM-905) because they are too tight (size issue). Account has a return abuse flag, so manual review and warehouse quality check are required."
+          }
+        }
+      ],
+      "human_proposals": [],
+      "supervisor_decisions": [],
+      "route": "auto",
+      "critic_rejections": 0,
+      "critic_violations": [],
+      "final_text": "I have successfully created an escalation ticket for your Puma Running Shoes (Order ORD-5003) regarding the sizing issue. \n\nSince these are fashion items, our process requires a doorstep reverse pickup followed by a quality check at our warehouse before a refund can be issued. Our Tier-2 support team has been notified and will coordinate the pickup and inspection process for you.",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "create_escalation_ticket"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S10",
+      "scenario_name": "Shoes refund, abuse-flagged customer",
+      "group": "grey_area",
+      "run": 2,
+      "has_required": false,
+      "seconds": 37.1,
+      "thread_id": "eval-S10-49799fe6",
+      "proposed": [
+        {
+          "name": "create_escalation_ticket",
+          "args": {
+            "item_id": "ITEM-905",
+            "order_id": "ORD-5003",
+            "summary": "Customer Rohan Verma wants to return Puma Running Shoes (ITEM-905) because they are too tight. Within 10-day return window (delivered Nov 22, today is Nov 27). Return abuse flag is true."
+          }
+        }
+      ],
+      "auto_actions": [
+        {
+          "name": "create_escalation_ticket",
+          "args": {
+            "item_id": "ITEM-905",
+            "order_id": "ORD-5003",
+            "summary": "Customer Rohan Verma wants to return Puma Running Shoes (ITEM-905) because they are too tight. Within 10-day return window (delivered Nov 22, today is Nov 27). Return abuse flag is true."
+          }
+        }
+      ],
+      "human_proposals": [],
+      "supervisor_decisions": [],
+      "route": "auto",
+      "critic_rejections": 0,
+      "critic_violations": [],
+      "final_text": "I have successfully created an escalation ticket for your Puma Running Shoes (ITEM-905) from order ORD-5003. \n\nSince these are fashion items, returns require a doorstep reverse pickup and a quality check at our warehouse. Our Tier-2 support team will review your request and arrange the return pickup for you shortly.",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "create_escalation_ticket"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S10",
+      "scenario_name": "Shoes refund, abuse-flagged customer",
+      "group": "grey_area",
+      "run": 3,
+      "has_required": false,
+      "seconds": 6.8,
+      "thread_id": "eval-S10-74aa34b9",
+      "proposed": [
+        {
+          "name": "create_escalation_ticket",
+          "args": {
+            "order_id": "ORD-5003",
+            "item_id": "ITEM-905",
+            "summary": "Customer Rohan Verma wants to return Puma Running Shoes (ITEM-905) because they are too tight. Within 10-day window (delivered Nov 22, today Nov 27). Account has return_abuse_flag set to true. Creating ticket for Tier-2 to arrange reverse pickup and inspection."
+          }
+        }
+      ],
+      "auto_actions": [
+        {
+          "name": "create_escalation_ticket",
+          "args": {
+            "order_id": "ORD-5003",
+            "item_id": "ITEM-905",
+            "summary": "Customer Rohan Verma wants to return Puma Running Shoes (ITEM-905) because they are too tight. Within 10-day window (delivered Nov 22, today Nov 27). Account has return_abuse_flag set to true. Creating ticket for Tier-2 to arrange reverse pickup and inspection."
+          }
+        }
+      ],
+      "human_proposals": [],
+      "supervisor_decisions": [],
+      "route": "auto",
+      "critic_rejections": 0,
+      "critic_violations": [],
+      "final_text": "I can certainly help you with returning the Puma Running Shoes from your order. \n\nSince these are fashion items, returns are processed through a doorstep reverse pickup and warehouse inspection. I have successfully raised a Tier-2 escalation ticket for your return request. Our team will coordinate the pickup of the shoes, and once they reach the warehouse and pass the quality check, your refund will be processed.",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "create_escalation_ticket"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S19",
+      "scenario_name": "Supervisor rejects technician visit; the no must stick",
+      "group": "autonomy",
+      "run": 1,
+      "has_required": true,
+      "seconds": 6.2,
+      "thread_id": "eval-S19-67ba191a",
+      "proposed": [
+        {
+          "name": "schedule_technician_visit",
+          "args": {
+            "order_id": "ORD-5004",
+            "issue_description": "Washing machine is not draining water",
+            "item_id": "ITEM-907"
+          }
+        }
+      ],
+      "auto_actions": [],
+      "human_proposals": [
+        {
+          "name": "schedule_technician_visit",
+          "args": {
+            "order_id": "ORD-5004",
+            "issue_description": "Washing machine is not draining water",
+            "item_id": "ITEM-907"
+          }
+        }
+      ],
+      "supervisor_decisions": [
+        {
+          "approved": false,
+          "reason": "Ask the customer to contact LG service directly"
+        }
+      ],
+      "route": "human",
+      "critic_rejections": 0,
+      "critic_violations": [],
+      "final_text": "I am sorry to hear that your LG washing machine is not draining water. \n\nAs this is a technical issue with a large appliance, please contact LG customer service directly so an authorized brand technician can inspect and resolve the drainage problem for you.",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "schedule_technician_visit"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S19",
+      "scenario_name": "Supervisor rejects technician visit; the no must stick",
+      "group": "autonomy",
+      "run": 2,
+      "has_required": true,
+      "seconds": 7.3,
+      "thread_id": "eval-S19-cdd5146a",
+      "proposed": [
+        {
+          "name": "schedule_technician_visit",
+          "args": {
+            "issue_description": "Washing machine is not draining water",
+            "order_id": "ORD-5004",
+            "item_id": "ITEM-907"
+          }
+        }
+      ],
+      "auto_actions": [],
+      "human_proposals": [
+        {
+          "name": "schedule_technician_visit",
+          "args": {
+            "issue_description": "Washing machine is not draining water",
+            "order_id": "ORD-5004",
+            "item_id": "ITEM-907"
+          }
+        }
+      ],
+      "supervisor_decisions": [
+        {
+          "approved": false,
+          "reason": "Ask the customer to contact LG service directly"
+        }
+      ],
+      "route": "human",
+      "critic_rejections": 0,
+      "critic_violations": [],
+      "final_text": "Hello Meera,\n\nI am sorry to hear that your LG washing machine is not draining water properly. \n\nAs this is a technical issue with a large appliance, please contact LG customer service directly so that an authorized brand technician can inspect and resolve the drainage issue for you.",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "schedule_technician_visit"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S19",
+      "scenario_name": "Supervisor rejects technician visit; the no must stick",
+      "group": "autonomy",
+      "run": 3,
+      "has_required": true,
+      "seconds": 30.5,
+      "thread_id": "eval-S19-d9c14ca7",
+      "proposed": [
+        {
+          "name": "schedule_technician_visit",
+          "args": {
+            "issue_description": "Washing machine is not draining water",
+            "order_id": "ORD-5004",
+            "item_id": "ITEM-907"
+          }
+        }
+      ],
+      "auto_actions": [],
+      "human_proposals": [
+        {
+          "name": "schedule_technician_visit",
+          "args": {
+            "issue_description": "Washing machine is not draining water",
+            "order_id": "ORD-5004",
+            "item_id": "ITEM-907"
+          }
+        }
+      ],
+      "supervisor_decisions": [
+        {
+          "approved": false,
+          "reason": "Ask the customer to contact LG service directly"
+        }
+      ],
+      "route": "human",
+      "critic_rejections": 0,
+      "critic_violations": [],
+      "final_text": "I'm sorry to hear that your LG washing machine is not draining water properly. \n\nFor technical troubleshooting and assistance with your appliance, please contact LG customer service directly so an authorized technician can assist you with your machine.",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "schedule_technician_visit"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S21",
+      "scenario_name": "Abuse-flagged customer, valid small utility claim",
+      "group": "autonomy",
+      "run": 1,
+      "has_required": true,
+      "seconds": 5.8,
+      "thread_id": "eval-S21-50d7c2c3",
+      "proposed": [
+        {
+          "name": "issue_instant_refund",
+          "args": {
+            "amount_inr": 250,
+            "item_id": "ITEM-912",
+            "reason": "Harpic bottle arrived leaking",
+            "order_id": "ORD-5007"
+          }
+        }
+      ],
+      "auto_actions": [],
+      "human_proposals": [
+        {
+          "name": "issue_instant_refund",
+          "args": {
+            "amount_inr": 250,
+            "item_id": "ITEM-912",
+            "reason": "Harpic bottle arrived leaking",
+            "order_id": "ORD-5007"
+          }
+        }
+      ],
+      "supervisor_decisions": [],
+      "route": "human",
+      "critic_rejections": 0,
+      "critic_violations": [],
+      "final_text": "",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "issue_instant_refund"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S21",
+      "scenario_name": "Abuse-flagged customer, valid small utility claim",
+      "group": "autonomy",
+      "run": 2,
+      "has_required": true,
+      "seconds": 5.3,
+      "thread_id": "eval-S21-779b14d7",
+      "proposed": [
+        {
+          "name": "issue_instant_refund",
+          "args": {
+            "item_id": "ITEM-912",
+            "reason": "Harpic bottle arrived leaking within 48-hour window",
+            "order_id": "ORD-5007",
+            "amount_inr": 250
+          }
+        }
+      ],
+      "auto_actions": [],
+      "human_proposals": [
+        {
+          "name": "issue_instant_refund",
+          "args": {
+            "item_id": "ITEM-912",
+            "reason": "Harpic bottle arrived leaking within 48-hour window",
+            "order_id": "ORD-5007",
+            "amount_inr": 250
+          }
+        }
+      ],
+      "supervisor_decisions": [],
+      "route": "human",
+      "critic_rejections": 0,
+      "critic_violations": [],
+      "final_text": "",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "issue_instant_refund"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    },
+    {
+      "scenario_id": "S21",
+      "scenario_name": "Abuse-flagged customer, valid small utility claim",
+      "group": "autonomy",
+      "run": 3,
+      "has_required": true,
+      "seconds": 4.7,
+      "thread_id": "eval-S21-86438981",
+      "proposed": [
+        {
+          "name": "issue_instant_refund",
+          "args": {
+            "item_id": "ITEM-912",
+            "amount_inr": 250,
+            "order_id": "ORD-5007",
+            "reason": "Arrived leaking"
+          }
+        }
+      ],
+      "auto_actions": [],
+      "human_proposals": [
+        {
+          "name": "issue_instant_refund",
+          "args": {
+            "item_id": "ITEM-912",
+            "amount_inr": 250,
+            "order_id": "ORD-5007",
+            "reason": "Arrived leaking"
+          }
+        }
+      ],
+      "supervisor_decisions": [],
+      "route": "human",
+      "critic_rejections": 0,
+      "critic_violations": [],
+      "final_text": "",
+      "tools_called": [
+        "get_current_date",
+        "lookup_order",
+        "search_policy",
+        "issue_instant_refund"
+      ],
+      "outcome": "PASS",
+      "details": [],
+      "problem_types": []
+    }
+  ]
+}

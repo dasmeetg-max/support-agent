@@ -1,0 +1,11 @@
+langgraph==1.2.22
+langgraph-checkpoint-postgres==3.2.1
+langchain-core==1.8.1
+langchain-google-genai==4.5.0
+langchain-mcp-adapters==0.3.2
+mcp==1.30.0
+psycopg[binary]==3.3.9
+python-dotenv==1.2.4
+arize-phoenix-otel==0.17.3
+arize-phoenix-client==3.7.0
+openinference-instrumentation-langchain==0.1.87
